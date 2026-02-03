@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <title>外送狂飆 Delivery Dash</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="game-shell">
+      <header class="game-header">
+        <div class="logo">外送狂飆</div>
+        <div class="subtitle">速度 = 距離 ÷ 時間</div>
+      </header>
+
+      <main class="game-main">
+        <section class="scene">
+          <div class="city-layer layer-back"></div>
+          <div class="city-layer layer-mid"></div>
+          <div class="city-layer layer-front"></div>
+          <div class="road"></div>
+          <div class="driver-sprite" id="driverSprite"></div>
+        </section>
+
+        <section class="hud">
+          <div class="mission-panel">
+            <div class="mission-title">本次外送任務</div>
+            <div class="mission-row">
+              <span class="label">距離</span>
+              <span class="value" id="distanceValue">-</span>
+            </div>
+            <div class="mission-row">
+              <span class="label">時間</span>
+              <span class="value" id="timeValue">-</span>
+            </div>
+            <div class="mission-row formula">
+              <span class="label">公式</span>
+              <span class="value">速度 = 距離 ÷ 時間</span>
+            </div>
+            <div class="mission-row">
+              <span class="label">難度</span>
+              <div class="value difficulty-group">
+                <button class="chip chip-active" data-difficulty="easy" id="difficultyEasy">簡單</button>
+                <button class="chip" data-difficulty="normal" id="difficultyNormal">普通</button>
+                <button class="chip" data-difficulty="hard" id="difficultyHard">困難</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="slider-panel">
+            <div class="slider-header">
+              <span class="label">你的速度</span>
+              <span class="value" id="speedLabel">0 km/h</span>
+            </div>
+            <input
+              type="range"
+              min="10"
+              max="160"
+              value="60"
+              step="1"
+              id="speedSlider"
+            />
+            <div class="slider-scale">
+              <span>慢</span>
+              <span>中</span>
+              <span>快</span>
+            </div>
+            <div class="helper-panel">
+              <div class="helper-header">
+                <span class="label">計算助手</span>
+              </div>
+              <div class="helper-body">
+                <div>請用「速度 = 距離 ÷ 時間」</div>
+                <div class="helper-line">自己心算出合適的速度。</div>
+                <div class="helper-note">提示：單位維持為 km 和小時 (h)。</div>
+              </div>
+            </div>
+            <button id="confirmBtn" class="btn-primary">開始送餐</button>
+          </div>
+
+          <div class="status-panel">
+            <div class="status-line">
+              <span class="label">狀態</span>
+              <span class="value" id="statusText">拖曳滑桿，選擇合適速度準時送達。</span>
+            </div>
+            <div class="status-line">
+              <span class="label">分數</span>
+              <span class="value" id="scoreText">0</span>
+            </div>
+            <div class="status-line">
+              <span class="label">連續完美</span>
+              <span class="value" id="streakText">0</span>
+            </div>
+            <div class="status-line">
+              <span class="label">生命</span>
+              <span class="value" id="livesText">❤❤❤</span>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="game-footer">
+        <span>抓到剛剛好的速度（±5%）才能準時抵達。</span>
+        <span>太快會摔車，太慢餐點就涼了。</span>
+      </footer>
+    </div>
+
+    <div class="modal hidden" id="resultModal">
+      <div class="modal-content">
+        <h2 id="resultTitle">結果</h2>
+        <p id="resultMessage"></p>
+        <button id="nextMissionBtn" class="btn-secondary">下一單</button>
+      </div>
+    </div>
+
+    <script src="game.js"></script>
+  </body>
+</html>
+
